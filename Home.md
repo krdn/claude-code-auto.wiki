@@ -8,6 +8,9 @@
 
 ## Quick Navigation
 
+### 🚀 Getting Started
+- [[Getting-Started]] - 새로운 개발을 시작하는 방법 (필독!)
+
 ### Core Documents
 - [[CLAUDE]] - 핵심 규칙 (진입점)
 - [[AI-Orchestrator]] - 4대 역할 정의
@@ -81,6 +84,9 @@
 
 ## Getting Started
 
+**새로 시작하시나요?** [[Getting-Started|상세 온보딩 가이드]]를 먼저 읽어보세요! 🎓
+
+Quick Steps:
 1. 이 저장소를 복사하여 새 프로젝트에 적용
 2. `CLAUDE.md`를 프로젝트에 맞게 커스터마이징
 3. Agent와 Skill 정의 추가
