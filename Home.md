@@ -17,6 +17,23 @@
 - [[Conventions]] - 코딩 규칙
 - [[Workflow]] - 작업 흐름 가이드
 
+### Agents
+- [[Planner-Agent]] - 계획 수립 에이전트
+- [[Coder-Agent]] - 코드 작성 에이전트
+- [[Reviewer-Agent]] - 코드 리뷰 에이전트
+
+### Skills
+- [[Interview-Skill]] - 기획 인터뷰
+- [[Commit-Skill]] - Git 커밋
+- [[Test-Skill]] - 테스트 실행
+- [[Review-PR-Skill]] - PR 생성 및 리뷰
+- [[Deploy-Skill]] - 배포
+- [[Docs-Skill]] - 문서 생성
+
+### Workflows
+- [[Feature-Development-Workflow]] - 기능 개발 워크플로우
+- [[Approval-Flow]] - 승인 체계
+
 ### Templates
 - [[SKILL-TEMPLATE]] - Skill 정의 템플릿
 - [[AGENT-TEMPLATE]] - Agent 정의 템플릿
@@ -38,19 +55,21 @@
 ## Workflow Overview
 
 ```
-사용자 요청
-    ↓
-Planner Agent (계획 수립)
-    ↓
-[사용자 승인]
-    ↓
-Coder Agent (구현)
-    ↓
-자동 검증 (테스트/린트)
-    ↓
-Reviewer Agent (리뷰)
-    ↓
-커밋/PR 생성
+┌─────────────────────────────────────────────────────────┐
+│                    Feature Development                   │
+├─────────────────────────────────────────────────────────┤
+│  /interview  →  Planner  →  [승인]  →  Coder            │
+│                                           ↓              │
+│                                        /test             │
+│                                           ↓              │
+│                                       Reviewer           │
+│                                           ↓              │
+│                                       /commit            │
+│                                           ↓              │
+│                                      /review-pr          │
+│                                           ↓              │
+│                                       /deploy            │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -64,6 +83,20 @@ Reviewer Agent (리뷰)
 
 ---
 
+## Commands Reference
+
+| 명령어 | 용도 |
+|--------|------|
+| `/interview` | 요구사항 수집 인터뷰 |
+| `/plan` | 작업 계획 수립 |
+| `/test` | 테스트 실행 |
+| `/commit` | Git 커밋 |
+| `/review-pr` | PR 생성/리뷰 |
+| `/deploy` | 배포 |
+| `/docs` | 문서 생성 |
+
+---
+
 ## Project Structure
 
 ```
@@ -74,8 +107,17 @@ Reviewer Agent (리뷰)
 │   ├── conventions.md        # 코딩 규칙
 │   ├── workflow.md           # 워크플로우 가이드
 │   └── templates/            # 문서 템플릿
-├── agents/                   # Agent 정의
-├── skills/                   # Skill 정의
+├── agents/
+│   ├── planner/              # 계획 수립 Agent
+│   ├── coder/                # 코드 작성 Agent
+│   └── reviewer/             # 코드 리뷰 Agent
+├── skills/
+│   ├── interview/            # 기획 인터뷰
+│   ├── commit/               # Git 커밋
+│   ├── test/                 # 테스트 실행
+│   ├── review-pr/            # PR 생성/리뷰
+│   ├── deploy/               # 배포
+│   └── docs/                 # 문서 생성
 ├── workflows/                # 워크플로우 정의
 ├── verification/             # 검증 스크립트
 └── .github/workflows/        # CI/CD 파이프라인
