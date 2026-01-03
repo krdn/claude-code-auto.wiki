@@ -39,6 +39,11 @@
 - [[AGENT-TEMPLATE]] - Agent 정의 템플릿
 - [[PLAN-TEMPLATE]] - 계획 문서 템플릿
 
+### CI/CD & Verification
+- [[CI-Pipeline]] - CI 파이프라인 구성
+- [[Self-Healing]] - 자동 복구 시스템
+- [[Verification-Scripts]] - 검증 스크립트
+
 ---
 
 ## Core Principles
